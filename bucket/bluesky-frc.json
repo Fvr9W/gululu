@@ -1,25 +1,25 @@
 {
-  "version": "5.2.1",
-  "description": "Bluesky 帧率转换器（FRC），使用 GPU 加速实时转换视频帧率，并以 DirectShow 滤镜形式安装。",
-  "homepage": "https://bluesky-soft.com/en/BlueskyFRC.html",
-  "license": "Freeware",
-  "notes": [
-    "此软件包包含 DirectShow 滤镜对（BlueskyFRC32.dll / BlueskyFRC64.dll），不是独立应用。安装后请以管理员身份运行 BlueskyFRCUtil.exe 一次以注册滤镜，然后在支持 DirectShow 的播放器中使用。",
-    "官方服务器只会向带有产品页生成的下载 Referer 的请求提供 ZIP 文件，普通请求会返回 404。首次安装前，请在 Scoop 的 private_hosts 中为 bluesky-soft.com 配置与下载 URL 匹配的完整 Referer，并执行 scoop config aria2-enabled false，使 Scoop 使用内置下载器。",
-    "上游列出的运行时依赖包括 Microsoft .NET Framework 4.8.1 和 Visual C++ 运行库（x86/x64）。"
-  ],
-  "url": "https://bluesky-soft.com/common/app/release/bfrc/BlueskyFRC_5.2.1.zip",
-  "hash": "60143819688F1BDDB4FB13347B478687A232BF2C1810C4CC52C34775A7CED94D",
-  "bin": "BlueskyFRCUtil.exe",
-  "checkver": {
-    "url": "https://bluesky-soft.com/en/BlueskyFRC.html",
-    "regex": "bfrc/download/\\?vs=(\\d+\\.\\d+\\.\\d+)&tp=p&hs=[0-9A-F]{64}"
-  },
-  "autoupdate": {
-    "url": "https://bluesky-soft.com/common/app/release/bfrc/BlueskyFRC_$version.zip",
-    "hash": {
-      "url": "https://bluesky-soft.com/en/BlueskyFRC.html",
-      "regex": "bfrc/download/\\?vs=$version&tp=p&hs=([0-9A-F]{64})"
+    "version": "5.2.2",
+    "description": "Bluesky 帧率转换器（FRC），使用 GPU 加速实时转换视频帧率，并以 DirectShow 滤镜形式安装。",
+    "homepage": "https://bluesky-soft.com/en/BlueskyFRC.html",
+    "license": "Freeware",
+    "notes": [
+        "此软件包包含 DirectShow 滤镜对（BlueskyFRC32.dll / BlueskyFRC64.dll），不是独立应用。安装后请以管理员身份运行 BlueskyFRCUtil.exe 一次以注册滤镜，然后在支持 DirectShow 的播放器中使用。",
+        "官方服务器只会向带有产品页生成的下载 Referer 的请求提供 ZIP 文件，普通请求会返回 404。首次安装前，请在 Scoop 的 private_hosts 中为 bluesky-soft.com 配置与下载 URL 匹配的完整 Referer，并执行 scoop config aria2-enabled false，使 Scoop 使用内置下载器。",
+        "上游列出的运行时依赖包括 Microsoft .NET Framework 4.8.1 和 Visual C++ 运行库（x86/x64）。"
+    ],
+    "url": "https://bluesky-soft.com/common/app/release/bfrc/BlueskyFRC_5.2.2.zip",
+    "hash": "c13686c18f56da99b8f3521a8dc574950b9b19f7f48ad0309bbf147849d3e1d9",
+    "bin": "BlueskyFRCUtil.exe",
+    "checkver": {
+        "url": "https://bluesky-soft.com/en/BlueskyFRC.html",
+        "regex": "bfrc/download/\\?vs=(\\d+\\.\\d+\\.\\d+)&tp=p&hs=[0-9A-F]{64}"
+    },
+    "autoupdate": {
+        "url": "https://bluesky-soft.com/common/app/release/bfrc/BlueskyFRC_$version.zip",
+        "hash": {
+            "url": "https://bluesky-soft.com/en/BlueskyFRC.html",
+            "regex": "bfrc/download/\\?vs=$version&tp=p&hs=([0-9A-F]{64})"
+        }
     }
-  }
 }
