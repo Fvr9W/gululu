@@ -24,7 +24,7 @@
     "installer": {
         "script": "Expand-7zipArchive \"$dir\\orpheus-setup.exe\" -Removal"
     },
-    "notes": "Scoop 不会自动解包 NSIS 安装包；安装阶段会从 v0.2.1 安装包提取 app.exe 供 shim 使用。v0.2.1 安装包遗漏 orpheus_core.dll；此包附带 v0.2.0 release 中的 orpheus_core.dll。",
+    "notes": "安装时从 NSIS 安装包提取 app.exe 供 shim 使用。上游 v0.2.1 安装包缺少 orpheus_core.dll，本包单独提供 v0.2.0 发布的 DLL。",
     "checkver": {
         "github": "https://api.github.com/repos/super2xl/orpheus/releases",
         "jsonpath": "$..tag_name",
@@ -37,12 +37,9 @@
                     "https://github.com/super2xl/orpheus/releases/download/v$version/orpheus_$version_x64-setup.exe#/orpheus-setup.exe",
                     "https://github.com/super2xl/orpheus/releases/download/v0.2.0/orpheus_core.dll"
                 ],
-                "hash": [
-                    {
-                        "mode": "github"
-                    },
-                    "60cc4bdb5c2756dd8d458862cb04c8ba46bf5a0538a1457616ace6f4eca316e9"
-                ]
+                "hash": {
+                    "mode": "github"
+                }
             }
         }
     }

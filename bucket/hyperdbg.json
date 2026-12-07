@@ -14,13 +14,12 @@
   "checkver": {
     "github": "https://api.github.com/repos/HyperDbg/HyperDbg/releases",
     "jsonpath": "$..tag_name",
-    "regex": "v(\\d+\\.\\d+)$"
+    "regex": "(?:^|\")v(\\d+\\.\\d+(?:\\.\\d+)?)(?=\"|$)"
   },
   "autoupdate": {
     "url": "https://github.com/HyperDbg/HyperDbg/releases/download/v$version/hyperdbg-v$version.zip",
     "hash": {
       "mode": "github"
-    },
-    "extract_dir": "release"
+    }
   }
 }

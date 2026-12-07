@@ -33,21 +33,16 @@
         "regex": "v(\\d+\\.\\d+\\.\\d+)"
     },
     "autoupdate": {
+        "hash": {
+            "url": "$baseurl/checksums.txt"
+        },
         "architecture": {
             "64bit": {
                 "url": "https://github.com/Willxup/cpa-usage-keeper/releases/download/v$version/cpa-usage-keeper_v$version_windows_amd64.zip",
-                "hash": {
-                    "url": "https://github.com/Willxup/cpa-usage-keeper/releases/download/v$version/checksums.txt",
-                    "regex": "([0-9a-fA-F]{64})\\s+cpa-usage-keeper_v$version_windows_amd64\\.zip"
-                },
                 "extract_dir": "cpa-usage-keeper_v$version_windows_amd64"
             },
             "arm64": {
                 "url": "https://github.com/Willxup/cpa-usage-keeper/releases/download/v$version/cpa-usage-keeper_v$version_windows_arm64.zip",
-                "hash": {
-                    "url": "https://github.com/Willxup/cpa-usage-keeper/releases/download/v$version/checksums.txt",
-                    "regex": "([0-9a-fA-F]{64})\\s+cpa-usage-keeper_v$version_windows_arm64\\.zip"
-                },
                 "extract_dir": "cpa-usage-keeper_v$version_windows_arm64"
             }
         }

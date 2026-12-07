@@ -19,14 +19,14 @@
     "checkver": {
         "github": "https://api.github.com/repos/BeautyyuYanli/codex-apply-patch/releases",
         "jsonpath": "$..tag_name",
-        "regex": "rust-v(\\d+\\.\\d+\\.\\d+)(?![^\\d]*alpha|[^\\d]*beta|[^\\d]*rc|[^\\d]*preview)"
+        "regex": "(?:^|\")rust-v(\\d+\\.\\d+\\.\\d+)(?=\"|$)"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
                 "url": "https://github.com/BeautyyuYanli/codex-apply-patch/releases/download/rust-v$version/apply-patch-rust-v$version-x86_64-pc-windows-msvc.zip",
                 "hash": {
-                    "url": "$baseurl/apply-patch-rust-v$version-x86_64-pc-windows-msvc.zip.sha256"
+                    "url": "$url.sha256"
                 }
             }
         }
