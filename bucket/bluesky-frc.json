@@ -5,7 +5,8 @@
     "license": "Freeware",
     "notes": [
         "此软件包包含 DirectShow 滤镜对（BlueskyFRC32.dll / BlueskyFRC64.dll），不是独立应用。安装后请以管理员身份运行 BlueskyFRCUtil.exe 一次以注册滤镜，然后在支持 DirectShow 的播放器中使用。",
-        "官方服务器只会向带有产品页生成的下载 Referer 的请求提供 ZIP 文件，普通请求会返回 404。首次安装前，请在 Scoop 的 private_hosts 中为 bluesky-soft.com 配置与下载 URL 匹配的完整 Referer，并执行 scoop config aria2-enabled false，使 Scoop 使用内置下载器。",
+        "官方 ZIP 每次发版都需要新的下载 Referer。在 Gululu 维护仓库运行 pwsh -NoProfile -File tools/cache_bluesky_frc.ps1，将验证通过的 ZIP 放入 Scoop 缓存，然后照常运行 scoop install 或 scoop update。",
+        "手动配置时，请在 Scoop 的 private_hosts 中为 ZIP 设置 Referer https://bluesky-soft.com/en/bfrc/download/?vs=<version>&tp=p&hs=<SHA-256>。请填写目标清单中的版本和大写 SHA-256，并使用 Scoop 内置下载器。",
         "上游列出的运行时依赖包括 Microsoft .NET Framework 4.8.1 和 Visual C++ 运行库（x86/x64）。"
     ],
     "url": "https://bluesky-soft.com/common/app/release/bfrc/BlueskyFRC_5.2.2.zip",
