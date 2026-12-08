@@ -1,25 +1,25 @@
 {
-  "version": "0.24",
-  "description": "基于 Hypervisor 的 Windows 原生 ring-0 调试器（命令行界面）。",
-  "homepage": "https://hyperdbg.org",
-  "license": "GPL-3.0",
-  "url": "https://github.com/HyperDbg/HyperDbg/releases/download/v0.24/hyperdbg-v0.24.zip",
-  "hash": "602d3688009ced71e81ce37166696da868779ecc35f9b01ea5046323ba90f395",
-  "extract_dir": "release",
-  "bin": "hyperdbg-cli.exe",
-  "notes": [
-    "命令行调试器，安装后可用 hyperdbg-cli 启动；加载 ring-0 驱动（hyperkd.sys）需要管理员权限，请按官方 Quick Start（https://docs.hyperdbg.org/getting-started/quick-start）操作。",
-    "HyperDbg 的 MCP server（HyperDbg/mcp）是独立的早期项目，尚无正式发布，本包不包含。"
-  ],
-  "checkver": {
-    "github": "https://api.github.com/repos/HyperDbg/HyperDbg/releases",
-    "jsonpath": "$..tag_name",
-    "regex": "(?:^|\")v(\\d+\\.\\d+(?:\\.\\d+)?)(?=\"|$)"
-  },
-  "autoupdate": {
-    "url": "https://github.com/HyperDbg/HyperDbg/releases/download/v$version/hyperdbg-v$version.zip",
-    "hash": {
-      "mode": "github"
+    "version": "0.25.1",
+    "description": "基于 Hypervisor 的 Windows 原生 ring-0 调试器（命令行界面）。",
+    "homepage": "https://hyperdbg.org",
+    "license": "GPL-3.0",
+    "url": "https://github.com/HyperDbg/HyperDbg/releases/download/v0.25.1/hyperdbg-v0.25.1.zip",
+    "hash": "cc6c59555a18a9108c788848a8d657a3d251882c53803fbda41e197c46ed5823",
+    "extract_dir": "release",
+    "bin": "hyperdbg-cli.exe",
+    "notes": [
+        "命令行调试器，安装后可用 hyperdbg-cli 启动；加载 ring-0 驱动（hyperkd.sys）需要管理员权限，请按官方 Quick Start（https://docs.hyperdbg.org/getting-started/quick-start）操作。",
+        "HyperDbg 的 MCP server（HyperDbg/mcp）是独立的早期项目，尚无正式发布，本包不包含。"
+    ],
+    "checkver": {
+        "github": "https://api.github.com/repos/HyperDbg/HyperDbg/releases",
+        "jsonpath": "$..tag_name",
+        "regex": "(?:^|\")v(\\d+\\.\\d+(?:\\.\\d+)?)(?=\"|$)"
+    },
+    "autoupdate": {
+        "url": "https://github.com/HyperDbg/HyperDbg/releases/download/v$version/hyperdbg-v$version.zip",
+        "hash": {
+            "mode": "github"
+        }
     }
-  }
 }
