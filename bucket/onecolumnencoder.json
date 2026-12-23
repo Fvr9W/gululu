@@ -1,16 +1,16 @@
 {
-    "version": "2.61.73",
+    "version": "2.61.75",
     "description": "OneColumnEncoder 视频编码工具，提供 AVC、HEVC 和 AV1 的 Windows 图形界面编码工作流。",
     "homepage": "https://github.com/iAvoe/OneColumnEncoder",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/iAvoe/OneColumnEncoder/releases/download/v2.61.73/1cenc-v2.61.73-win-x64.7z",
-            "hash": "69f876abfc40ee39bb1e3c5bc1a9cf3efcbc8f3dd6afb61c45e202ec32d92224"
+            "url": "https://github.com/iAvoe/OneColumnEncoder/releases/download/v2.61.75/1cenc-v2.61.75-win-x64.7z",
+            "hash": "3bd0de25a366b0eb18523d0f9ff237b2712dfa014c3ed2f68f9095b2500b391b"
         },
         "32bit": {
-            "url": "https://github.com/iAvoe/OneColumnEncoder/releases/download/v2.61.73/1cenc-v2.61.73-win-x86.7z",
-            "hash": "56d9d172d5e937d3e893d8f1001eafce8d51db8d77613f5ba417ee9902117c9a"
+            "url": "https://github.com/iAvoe/OneColumnEncoder/releases/download/v2.61.75/1cenc-v2.61.75-win-x86.7z",
+            "hash": "4e66e167772013cd6ce7ecddd673519ddae520f3695bc98cb8dc13946eb42c06"
         }
     },
     "bin": "OneColumnEncoder.exe",
