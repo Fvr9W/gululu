@@ -1,0 +1,32 @@
+{
+  "version": "1.106.0",
+  "description": "开源 GTO 扑克求解器，支持 CPU/CUDA 翻后求解、多玩家翻前分析和浏览器界面。",
+  "homepage": "https://github.com/MatthewPDingle/GTOpen",
+  "license": "AGPL-3.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/MatthewPDingle/GTOpen/releases/download/v1.106.0/GTOpen-Setup.exe",
+      "hash": "24d097ad4b142969ee61f81d29cdb4fe0ab8660d873307aa0e01168ac6f82867"
+    }
+  },
+  "innosetup": true,
+  "bin": [
+    ["GTOpen.exe", "gtopen"]
+  ],
+  "shortcuts": [
+    ["GTOpen.exe", "GTOpen"]
+  ],
+  "notes": [
+    "启动后在浏览器中打开界面；关闭网页不会停止求解，退出请使用系统托盘菜单。存档和日志保存在 %LOCALAPPDATA%\\GTOpen。",
+    "已包含 CUDA NVRTC DLL；使用 NVIDIA GPU 仍需相应显卡驱动。请使用 scoop update gtopen 更新。"
+  ],
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/MatthewPDingle/GTOpen/releases/download/v$version/GTOpen-Setup.exe",
+        "hash": { "mode": "github" }
+      }
+    }
+  }
+}
