@@ -1,33 +1,41 @@
 {
-  "version": "1.1.10",
-  "description": "面向 AMD RDNA2/3/4 GPU 的 llama.cpp 分支，提供本地大模型服务器和桌面启动器。",
-  "homepage": "https://github.com/chaples55/valinor-llm",
-  "license": "MIT",
-  "architecture": {
-    "64bit": {
-      "url": "https://github.com/chaples55/valinor-llm/releases/download/v1.1.10/valinor-win-x64-hip.zip",
-      "hash": "52344a310d27906dc75ea4814ccc5b23ec84dbb1eaa741acbb1a77693ba7a693"
-    }
-  },
-  "depends": "extras/vcredist2022",
-  "bin": [
-    "valinor-launcher.exe",
-    ["llama-server.exe", "valinor-server"]
-  ],
-  "shortcuts": [
-    ["valinor-launcher.exe", "Valinor Launcher"]
-  ],
-  "notes": [
-    "桌面界面需要 Microsoft Edge WebView2 Runtime。首次使用 AMD GPU 时，在启动器中安装 AMD ROCm 10.2 运行库；模型需自行下载。",
-    "配置和用户档案保存在 %APPDATA%\\Valinor。请使用 scoop update valinor-llm 更新，避免启动器自更新修改 Scoop 管理的文件。"
-  ],
-  "checkver": "github",
-  "autoupdate": {
+    "version": "1.2.0",
+    "description": "面向 AMD RDNA2/3/4 GPU 的 llama.cpp 分支，提供本地大模型服务器和桌面启动器。",
+    "homepage": "https://github.com/chaples55/valinor-llm",
+    "license": "MIT",
     "architecture": {
-      "64bit": {
-        "url": "https://github.com/chaples55/valinor-llm/releases/download/v$version/valinor-win-x64-hip.zip",
-        "hash": { "mode": "github" }
-      }
+        "64bit": {
+            "url": "https://github.com/chaples55/valinor-llm/releases/download/v1.2.0/valinor-win-x64-hip.zip",
+            "hash": "ec173ae4a6f1cbb90f57e575b5c4589df3cac5fe5b9b431b5086b8437df7b65a"
+        }
+    },
+    "depends": "extras/vcredist2022",
+    "bin": [
+        "valinor-launcher.exe",
+        [
+            "llama-server.exe",
+            "valinor-server"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "valinor-launcher.exe",
+            "Valinor Launcher"
+        ]
+    ],
+    "notes": [
+        "桌面界面需要 Microsoft Edge WebView2 Runtime。首次使用 AMD GPU 时，在启动器中安装 AMD ROCm 10.2 运行库；模型需自行下载。",
+        "配置和用户档案保存在 %APPDATA%\\Valinor。请使用 scoop update valinor-llm 更新，避免启动器自更新修改 Scoop 管理的文件。"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/chaples55/valinor-llm/releases/download/v$version/valinor-win-x64-hip.zip",
+                "hash": {
+                    "mode": "github"
+                }
+            }
+        }
     }
-  }
 }
