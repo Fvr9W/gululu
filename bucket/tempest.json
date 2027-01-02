@@ -1,0 +1,36 @@
+{
+  "version": "0.2.1",
+  "description": "面向 AMD Radeon RDNA 3/3.5/4 的本地大模型推理引擎和桌面客户端。",
+  "homepage": "https://github.com/rimuwu1/tempest",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/rimuwu1/tempest/releases/download/v0.2.1/Tempest_0.2.1_x64-setup.exe#/tempest-setup.exe",
+      "hash": "0c51a43e8ef0a42403967e178c69f6b5c6a68ef65512beb806651e48753e4240"
+    }
+  },
+  "bin": [
+    ["tempest-desktop.exe", "tempest"],
+    "tempest-ctl.exe"
+  ],
+  "shortcuts": [
+    ["tempest-desktop.exe", "Tempest"]
+  ],
+  "installer": {
+    "script": "Expand-7zipArchive \"$dir\\tempest-setup.exe\" -Removal"
+  },
+  "notes": [
+    "推荐使用 Windows 11；需要受支持的 AMD GPU 和显卡驱动。桌面界面需要 Microsoft Edge WebView2 Runtime（Windows 11 通常已预装）。",
+    "首次启动按 GPU 下载独立 HIP/ROCm 运行时，并安装隔离的 Python/Paseo；模型在引导界面选择下载。此过程需要网络。",
+    "配置、模型和运行时默认保存在 %LOCALAPPDATA%\\Tempest，不随 Scoop 更新或卸载删除。请使用 scoop update tempest 更新，不要使用应用内安装器更新。"
+  ],
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/rimuwu1/tempest/releases/download/v$version/Tempest_$version_x64-setup.exe#/tempest-setup.exe",
+        "hash": { "mode": "github" }
+      }
+    }
+  }
+}
