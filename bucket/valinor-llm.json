@@ -1,12 +1,12 @@
 {
-    "version": "1.2.0",
+    "version": "1.3.2",
     "description": "面向 AMD RDNA2/3/4 GPU 的 llama.cpp 分支，提供本地大模型服务器和桌面启动器。",
     "homepage": "https://github.com/chaples55/valinor-llm",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/chaples55/valinor-llm/releases/download/v1.2.0/valinor-win-x64-hip.zip",
-            "hash": "ec173ae4a6f1cbb90f57e575b5c4589df3cac5fe5b9b431b5086b8437df7b65a"
+            "url": "https://github.com/chaples55/valinor-llm/releases/download/v1.3.2/valinor-win-x64-hip.zip",
+            "hash": "99c722424c23563c430f4b37aea95bb28757c5b54714c2335a8c721312741f7e"
         }
     },
     "depends": "extras/vcredist2022",
