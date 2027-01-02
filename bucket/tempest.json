@@ -10,27 +10,125 @@
     }
   },
   "bin": [
-    ["tempest-desktop.exe", "tempest"],
+    [
+      "tempest.cmd",
+      "tempest"
+    ],
     "tempest-ctl.exe"
   ],
   "shortcuts": [
-    ["tempest-desktop.exe", "Tempest"]
+    [
+      "tempest.cmd",
+      "Tempest"
+    ]
   ],
   "installer": {
-    "script": "Expand-7zipArchive \"$dir\\tempest-setup.exe\" -Removal"
+    "script": [
+      "Expand-7zipArchive \"$dir\\tempest-setup.exe\" -Removal",
+      "Copy-Item -LiteralPath (get_shim_path) -Destination \"$dir\\python-forwarder.exe\"",
+      "@'",
+      "$ErrorActionPreference = 'Stop'",
+      "try {",
+      "    $env:PYTHONHOME = $null",
+      "    $env:PYTHONPATH = $null",
+      "    $baseCommand = Get-Command python -CommandType Application -ErrorAction SilentlyContinue",
+      "    if (!$baseCommand) { throw 'Python was not found. Install it with: scoop install python' }",
+      "    $identityCode = 'import json, sys; print(json.dumps(dict(executable=sys.executable, version=sys.version.split()[0], base=sys.base_prefix)))'",
+      "    $baseJson = & $baseCommand.Source -c $identityCode",
+      "    if ($LASTEXITCODE -ne 0) { throw 'The local Python interpreter could not start.' }",
+      "    $base = $baseJson | ConvertFrom-Json",
+      "    $tempestHome = $env:TEMPEST_HOME",
+      "    if (!$tempestHome) { $tempestHome = Join-Path $env:LOCALAPPDATA 'Tempest' }",
+      "    $pythonDir = Join-Path $tempestHome 'tools\\python'",
+      "    $configFile = Join-Path $pythonDir 'pyvenv.cfg'",
+      "    $changed = $false",
+      "    if ((Test-Path $pythonDir) -and !(Test-Path $configFile)) {",
+      "        $backup = \"$pythonDir-before-scoop\"",
+      "        if (Test-Path $backup) { throw \"Python backup already exists: $backup. Resolve it before continuing.\" }",
+      "        Write-Host \"Preserving the previous embedded Python at $backup\"",
+      "        Move-Item -LiteralPath $pythonDir -Destination $backup",
+      "    }",
+      "    $venvPython = Join-Path $pythonDir 'Scripts\\python.exe'",
+      "    if (!(Test-Path $configFile)) {",
+      "        Write-Host \"Creating a virtual environment using $($base.executable); no Python download.\"",
+      "        & $base.executable -m venv $pythonDir",
+      "        if ($LASTEXITCODE -ne 0) { throw 'Creating the Python virtual environment failed.' }",
+      "        $changed = $true",
+      "    } else {",
+      "        $refresh = !(Test-Path $venvPython)",
+      "        if (!$refresh) {",
+      "            $venvJson = & $venvPython -c $identityCode",
+      "            $refresh = $LASTEXITCODE -ne 0",
+      "            if (!$refresh) {",
+      "                $venv = $venvJson | ConvertFrom-Json",
+      "                $refresh = $venv.version -ne $base.version -or $venv.base -ne $base.base",
+      "            }",
+      "        }",
+      "        if ($refresh) {",
+      "            Write-Host 'Updating the virtual environment to use the current local Python.'",
+      "            & $base.executable -m venv --upgrade $pythonDir",
+      "            if ($LASTEXITCODE -ne 0) { throw 'Updating the Python virtual environment failed.' }",
+      "            $changed = $true",
+      "        }",
+      "    }",
+      "    # Use Scoop's native forwarder so Python still runs from its normal Scripts directory.",
+      "    $rootPython = Join-Path $pythonDir 'python.exe'",
+      "    $shimFile = Join-Path $pythonDir 'python.shim'",
+      "    if ($changed -or !(Test-Path $rootPython) -or !(Test-Path $shimFile)) {",
+      "        Copy-Item -LiteralPath \"$PSScriptRoot\\python-forwarder.exe\" -Destination $rootPython -Force",
+      "        [IO.File]::WriteAllText($shimFile, ('path = \"' + $venvPython + '\"'), [Text.UTF8Encoding]::new($false))",
+      "    }",
+      "    Write-Host 'Checking the Tempest runtime...'",
+      "    $statusJson = & \"$PSScriptRoot\\tempest-ctl.exe\" --json runtime status",
+      "    if ($LASTEXITCODE -ne 0) { throw 'Checking the Tempest runtime failed.' }",
+      "    $status = $statusJson | ConvertFrom-Json",
+      "    if (!$status.runtime.installed) {",
+      "        Write-Host 'Installing the GPU runtime using tempest-ctl (without --with-python)...'",
+      "        & \"$PSScriptRoot\\tempest-ctl.exe\" --json runtime install",
+      "        if ($LASTEXITCODE -ne 0) { throw 'Installing the Tempest GPU runtime failed.' }",
+      "    }",
+      "    $requirements = Join-Path $tempestHome 'runtime\\requirements.txt'",
+      "    if (!(Test-Path $requirements)) { throw \"The runtime is missing its Python requirements: $requirements\" }",
+      "    $stamp = \"$($base.executable)`n$($base.version)`n$([IO.File]::ReadAllText($requirements))\"",
+      "    $marker = Join-Path $pythonDir 'requirements.ok'",
+      "    if ($changed -or !(Test-Path $marker) -or [IO.File]::ReadAllText($marker) -ne $stamp) {",
+      "        Write-Host 'Installing Tempest dependencies into its virtual environment...'",
+      "        & $rootPython -m pip install --disable-pip-version-check -r $requirements",
+      "        if ($LASTEXITCODE -ne 0) { throw 'Installing the Python dependencies failed. Check interpreter compatibility and network access.' }",
+      "        [IO.File]::WriteAllText($marker, $stamp, [Text.UTF8Encoding]::new($false))",
+      "    }",
+      "    $env:PYTHON = $rootPython",
+      "    Write-Host 'Starting Tempest...'",
+      "    & \"$PSScriptRoot\\tempest-desktop.exe\" @args",
+      "} catch {",
+      "    Write-Host \"Tempest startup failed: $($_.Exception.Message)\" -ForegroundColor Red",
+      "    Read-Host 'Press Enter to close'",
+      "    exit 1",
+      "}",
+      "'@ | Set-Content -LiteralPath \"$dir\\tempest-launch.ps1\" -Encoding UTF8",
+      "@'",
+      "@echo off",
+      "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"%~dp0tempest-launch.ps1\" %*",
+      "'@ | Set-Content -LiteralPath \"$dir\\tempest.cmd\" -Encoding ASCII"
+    ]
   },
   "notes": [
-    "推荐使用 Windows 11；需要受支持的 AMD GPU 和显卡驱动。桌面界面需要 Microsoft Edge WebView2 Runtime（Windows 11 通常已预装）。",
-    "首次启动按 GPU 下载独立 HIP/ROCm 运行时，并安装隔离的 Python/Paseo；模型在引导界面选择下载。此过程需要网络。",
-    "配置、模型和运行时默认保存在 %LOCALAPPDATA%\\Tempest，不随 Scoop 更新或卸载删除。请使用 scoop update tempest 更新，不要使用应用内安装器更新。"
+    "推荐使用 Windows 11；需要受支持的 AMD GPU 和显卡驱动。桌面界面需要 Microsoft Edge WebView2 Runtime。",
+    "使用 tempest 命令或开始菜单快捷方式启动。本机必须有可用的 python 命令；没有时运行 scoop install python。启动入口复用本机 Python 创建独立虚拟环境，不下载 embeddable Python，也不修改全局 Python 包。",
+    "首次启动由 tempest-ctl 安装独立 HIP/ROCm 运行时，再安装该运行时要求的 Python 包；模型在界面中选择下载。正常重启复用环境和依赖；本机 Python 或 requirements.txt 改变时更新环境。",
+    "Paseo 桌面依赖：scoop install paseo（Scoop 会随本包安装）。Tempest 的 Agents 另需 @getpaseo/cli；桌面包不提供此命令。可在 Tempest 引导页点击 Install / Connect Paseo，或运行 npm install -g @getpaseo/cli；CLI 0.23.3 要求 Node.js 22.16.0+。已有 PATH 中的 Paseo CLI 会被复用。",
+    "配置、模型和环境默认保存在 %LOCALAPPDATA%\\Tempest。首次切换会将旧 embedded Python 保留为 tools\\python-before-scoop。请使用 scoop update tempest 更新，不要使用应用内安装器更新或给 tempest-ctl runtime install 添加 --with-python。"
   ],
   "checkver": "github",
   "autoupdate": {
     "architecture": {
       "64bit": {
         "url": "https://github.com/rimuwu1/tempest/releases/download/v$version/Tempest_$version_x64-setup.exe#/tempest-setup.exe",
-        "hash": { "mode": "github" }
+        "hash": {
+          "mode": "github"
+        }
       }
     }
-  }
+  },
+  "depends": "extras/paseo"
 }
